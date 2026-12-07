@@ -1,0 +1,243 @@
+{
+  "5820166131": {
+    "standard_category": "Coffee and Tea",
+    "interest_tags": [
+      "coffee",
+      "sampler",
+      "tasting",
+      "curious hobbyist"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday",
+      "housewarming"
+    ],
+    "gift_suitable": true
+  },
+  "252420504": {
+    "standard_category": "Coffee and Tea",
+    "interest_tags": [
+      "coffee",
+      "tasting",
+      "cozy",
+      "curious hobbyist"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday",
+      "housewarming"
+    ],
+    "gift_suitable": true
+  },
+  "164530785": {
+    "standard_category": "Kitchen Appliances",
+    "interest_tags": [
+      "coffee",
+      "cold brew",
+      "brunch",
+      "better together",
+      "everyday upgrader"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday",
+      "housewarming"
+    ],
+    "gift_suitable": true
+  },
+  "5129928093": {
+    "standard_category": "Kitchen Appliances",
+    "interest_tags": [
+      "coffee",
+      "grinder",
+      "everyday upgrader"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday",
+      "housewarming"
+    ],
+    "gift_suitable": true
+  },
+  "5022970177": {
+    "standard_category": "Kitchen Appliances",
+    "interest_tags": [
+      "coffee",
+      "latte",
+      "brunch",
+      "everyday upgrader"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday",
+      "housewarming"
+    ],
+    "gift_suitable": true
+  },
+  "15827302256": {
+    "standard_category": "Drinkware",
+    "interest_tags": [
+      "coffee",
+      "tea",
+      "cozy",
+      "everyday upgrader"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday",
+      "housewarming"
+    ],
+    "gift_suitable": true
+  },
+  "21777801": {
+    "standard_category": "Kitchen Appliances",
+    "interest_tags": [
+      "coffee",
+      "tasting",
+      "curious hobbyist"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday",
+      "housewarming"
+    ],
+    "gift_suitable": true
+  },
+  "33320700": {
+    "standard_category": "Coffee and Tea",
+    "interest_tags": [
+      "coffee",
+      "latte",
+      "brunch",
+      "curious hobbyist"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday",
+      "housewarming"
+    ],
+    "gift_suitable": true
+  },
+  "1963366811": {
+    "standard_category": "Kitchen Appliances",
+    "interest_tags": [
+      "coffee",
+      "brunch",
+      "better together"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday",
+      "housewarming"
+    ],
+    "gift_suitable": true
+  },
+  "47703233": {
+    "standard_category": "Coffee and Tea",
+    "interest_tags": [
+      "coffee",
+      "latte",
+      "curious hobbyist"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday",
+      "housewarming"
+    ],
+    "gift_suitable": true
+  },
+  "1471296137": {
+    "standard_category": "Camping and Outdoor Recreation",
+    "interest_tags": [
+      "camping",
+      "hiking",
+      "outdoors",
+      "everyday upgrader"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday"
+    ],
+    "gift_suitable": true
+  },
+  "17867959050": {
+    "standard_category": "Camping and Outdoor Recreation",
+    "interest_tags": [
+      "camping",
+      "hiking",
+      "outdoors",
+      "everyday upgrader"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday"
+    ],
+    "gift_suitable": true
+  },
+  "387461005": {
+    "standard_category": "Fitness Equipment",
+    "interest_tags": [
+      "fitness",
+      "strength",
+      "everyday upgrader"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday"
+    ],
+    "gift_suitable": true
+  },
+  "13699524763": {
+    "standard_category": "Fitness Equipment",
+    "interest_tags": [
+      "fitness",
+      "cardio",
+      "everyday upgrader"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday"
+    ],
+    "gift_suitable": true
+  },
+  "33360755": {
+    "standard_category": "Board Games",
+    "interest_tags": [
+      "board games",
+      "family",
+      "better together"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday"
+    ],
+    "gift_suitable": true
+  },
+  "starbucks-egift": {
+    "standard_category": "Gift Cards",
+    "interest_tags": [
+      "coffee",
+      "tea",
+      "curious hobbyist"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday"
+    ],
+    "gift_suitable": true
+  },
+  "nike-socks": {
+    "standard_category": "Fitness Equipment",
+    "interest_tags": [
+      "fitness",
+      "running",
+      "sports",
+      "everyday upgrader"
+    ],
+    "occasion_tags": [
+      "birthday",
+      "holiday"
+    ],
+    "gift_suitable": true
+  }
+}

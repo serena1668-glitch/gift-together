@@ -1,0 +1,3 @@
+product_id,product_name,final_price,url,category_name,description,source
+starbucks-egift,Starbucks eGift card,25,https://www.starbucks.com/gift/00001011,Gift Cards,Choose an amount at Starbucks checkout.,Retailer product link; reference price
+nike-socks,Nike Everyday Cushioned Training Crew Socks (3 pairs),22,https://www.nike.com/t/everyday-cushioned-training-crew-socks-3-pairs-3wbzKz/SX7664-100,Fitness Equipment,Cushioned crew socks for workouts and everyday wear.,Retailer product link; reference price

@@ -169,10 +169,13 @@ def _keyword_category(value, canonical_categories):
 
 
 def _classify(row, override, canonical_categories):
-    if override:
+    if override is not None:
+        if not override:
+            return "", "teammate_unclassified"
         category = canonical_categories.get(_normalized(override))
         if category:
             return category, "teammate"
+        raise ValueError(f"Unknown standard_category {override!r} for Walmart item {row['product_id']!r}")
 
     leaf = row.get("category_name", "")
     category = canonical_categories.get(_normalized(leaf)) or _keyword_category(leaf, canonical_categories)

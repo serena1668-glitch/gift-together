@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from gift_recommender import recommend
+from team_tags import load_team_tags
 from walmart_catalog import load_walmart_products
 
 
@@ -74,7 +75,7 @@ def _title_tags(title, rules):
 def recommend_walmart(
     data_folder, request, *, limit=5, strategy="personalized",
     tags_by_id=None, fulfillment_by_id=None, product_signals_by_id=None,
-    allow_unknown_delivery=True,
+    allow_unknown_delivery=True, product_overrides_by_id=None,
 ):
     """Return ranked Walmart catalog items with provenance and eligibility status.
 
@@ -83,16 +84,21 @@ def recommend_walmart(
     requested delivery date when present. Fulfillment estimates are supplied
     separately per product ID and should already apply to the requested ZIP.
 
-    Teammate tags can override category, interest/occasion tags and gift
-    suitability. Verified product-level trend signals are optional metadata.
+    The data folder's full teammate tag file is loaded by default. An explicit
+    tags_by_id mapping replaces it. Verified product-level trend signals are
+    optional metadata.
     """
-    tags_by_id = tags_by_id or {}
+    use_bundled_tags = tags_by_id is None
+    if use_bundled_tags:
+        tags_by_id = load_team_tags(data_folder) or {}
+    if request.get("occasion") in ("thank you", "thank-you"):
+        request = {**request, "occasion": "thank_you"}
     fulfillment_by_id = fulfillment_by_id or {}
     product_signals_by_id = product_signals_by_id or {}
     categories_by_id = {
-        item_id: tags["standard_category"]
+        item_id: tags.get("standard_category") or ""
         for item_id, tags in tags_by_id.items()
-        if tags.get("standard_category")
+        if use_bundled_tags or "standard_category" in tags
     }
 
     month = request.get("month")
@@ -111,9 +117,14 @@ def recommend_walmart(
     candidates = []
     for product in products:
         product_id = product["product_id"]
+        # Destination-specific observed metrics must apply before budget and scoring.
+        if product_overrides_by_id and product_id in product_overrides_by_id:
+            product.update({k:v for k,v in product_overrides_by_id[product_id].items()
+                            if k in ("price","rating","review_count")})
         tags = tags_by_id.get(product_id, {})
         if tags.get("gift_suitable") is False:
             continue
+        product["gift_suitable"] = tags.get("gift_suitable")
         stock = fulfillment_by_id.get(product_id, {})
         title = product["title"]
         interest_tags = tags.get("interest_tags")

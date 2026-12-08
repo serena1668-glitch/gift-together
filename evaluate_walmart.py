@@ -5,6 +5,7 @@ from math import log2
 from pathlib import Path
 
 from gift_recommender import recommend
+from team_tags import TEAM_TAGS_FILENAME, load_team_tags
 from walmart_catalog import load_walmart_products
 from walmart_recommender import DATA_DIR, recommend_walmart
 
@@ -28,13 +29,13 @@ SCENARIOS = (
             "110760419": 0,    # Bike phone mount
             "11934910718": 0,  # Phone case
             "18624804934": 0,  # Tablet case
+            "389252295": 0,    # Phone case
             "445135586": 0,    # Another bike phone mount
-            "5168146860": 0,   # Phone case
             "6300319037": 1,   # Camping-themed tee
+            "16984353570": 1,  # Insulated lunch tote can carry a meal on an outing
             "810281308": 2,    # Hiking and camping backpack
             "17165310799": 1,  # Outdoor tablecloth can work at a campsite with a picnic table
             "354367263": 0,    # Walkie-talkie toy marketed for children
-            "146679226": 0,    # Flower-girl dress
         },
     },
     {
@@ -52,11 +53,11 @@ SCENARIOS = (
             "1049518582": 0,   # General casual top
             "107185945": 0,    # Waterfall illustration T-shirt
             "1085691149": 0,   # Casual sleeveless blouse
-            "17753772748": 0,  # Baseball-themed graphic tee
-            "5701064825": 1,   # Sports sweatband
-            "874741590": 1,    # Workout leggings require size and style fit
-            "18421215143": 1,  # Gym sweatpants require size and style fit
-            "11443512718": 1,  # Another pair of gym sweatpants
+            "197082105": 2,    # Resistance band for exercise
+            "209729113": 2,    # Mat for yoga and floor exercises
+            "5689024401": 2,   # Jump ropes for cardio workouts
+            "5869840474": 1,   # Accessory useful if the recipient runs
+            "940325446": 2,    # Wearable fitness tracker
         },
     },
 )
@@ -66,20 +67,55 @@ def discounted_gain(grades):
     return sum((2 ** grade - 1) / log2(position + 2) for position, grade in enumerate(grades))
 
 
-def evaluate_rankings(data_folder):
+def check_catalog_coverage(data_folder):
+    tags = load_team_tags(data_folder)
+    if tags is None:
+        raise FileNotFoundError(Path(data_folder) / TEAM_TAGS_FILENAME)
+    categories_by_id = {
+        item_id: entry.get("standard_category") or "" for item_id, entry in tags.items()
+    }
+    products = load_walmart_products(data_folder, month=12, state="CA", categories_by_id=categories_by_id)
+    assert {item["product_id"] for item in products} == tags.keys()
+    with_scores = sum(item["popularity_score"] is not None for item in products)
+    blank = sum(not item["standard_category"] for item in products)
+    assert all(
+        bool(item["standard_category"]) == (item["popularity_score"] is not None) for item in products
+    )
+    assert (len(products), with_scores, blank) == (1611, 1352, 259)
+    exclusions = sum(entry["gift_suitable"] is False for entry in tags.values())
+    assert exclusions == 103
+    print(
+        f"{len(products):,} Walmart items joined to Person 2 tags. "
+        f"{with_scores:,} have category trends for California in December. "
+        f"{blank:,} retain blank categories. "
+        f"{exclusions:,} explicitly unsuitable items are excluded before ranking."
+    )
+    return categories_by_id
+
+
+def evaluate_rankings(data_folder, catalog_size):
     for scenario in SCENARIOS:
         request = scenario["request"]
         judgments = scenario["judgments"]
-        baseline_all = recommend_walmart(data_folder, request, limit=10_000, strategy="popularity")
-        personalized = recommend_walmart(data_folder, request, limit=TOP_K)
-        rankings = {"popularity": baseline_all[:TOP_K], "personalized": personalized}
+        baseline_all = recommend_walmart(data_folder, request, limit=catalog_size, strategy="popularity")
+        personalized_all = recommend_walmart(data_folder, request, limit=catalog_size)
+        assert {item["product_id"] for item in baseline_all} == {
+            item["product_id"] for item in personalized_all
+        }, "Both strategies must rank the same eligible candidates."
+        assert all(
+            item["tag_source"] == "team_tags" and item["gift_suitable"] is not False
+            for item in baseline_all
+        )
+        rankings = {"popularity": baseline_all[:TOP_K], "personalized": personalized_all[:TOP_K]}
         judged_ids = {item["product_id"] for ranking in rankings.values() for item in ranking}
         print(
             f"\n{scenario['name']} "
             f"(${request['budget']}, {request['state']}, month {request['month']}, "
-            f"{len(baseline_all):,} budget-eligible listings)"
+            f"{len(baseline_all):,} listings eligible after budget and gift-suitability filters)"
         )
-        complete = judged_ids <= judgments.keys() and all(len(ranking) == TOP_K for ranking in rankings.values())
+        complete = judged_ids <= judgments.keys() and all(
+            len(ranking) == TOP_K for ranking in rankings.values()
+        )
         if not complete:
             print("  Rankings include ungraded results. Review the listed product IDs before scoring.")
         for method, ranking in rankings.items():
@@ -96,10 +132,15 @@ def evaluate_rankings(data_folder):
                 print(f"    Relevant in top five: {hits}/{TOP_K}. Pooled nDCG@5: {ndcg:.2f}.")
 
 
-def check_state_and_month(data_folder):
+def check_state_and_month(data_folder, categories_by_id):
     scopes = [(12, "CA"), (6, "CA"), (12, "NY")]
     rows = [
-        {product["product_id"]: product for product in load_walmart_products(data_folder, month=month, state=state)}
+        {
+            product["product_id"]: product
+            for product in load_walmart_products(
+                data_folder, month=month, state=state, categories_by_id=categories_by_id
+            )
+        }
         for month, state in scopes
     ]
     candidates = [
@@ -107,10 +148,15 @@ def check_state_and_month(data_folder):
         if product.get("category") == "Camping and Outdoor Recreation"
     ]
     for product_id in candidates:
-        values = [scope[product_id].get("popularity_score") for scope in rows]
+        records = [scope[product_id] for scope in rows]
+        values = [record.get("popularity_score") for record in records]
         if None in values:
             continue
         if values[0] != values[1] and values[0] != values[2]:
+            assert [
+                (record["trend_month"], record["trend_state"]) for record in records
+            ] == scopes
+            assert all(record["trend_scope"] == "category_state_month" for record in records)
             print(f"\nSame Walmart item's camping category trend (item {product_id})")
             for (month, state), score in zip(scopes, values):
                 print(f"  {state}, month {month}: {score:.4f}")
@@ -157,10 +203,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "data_folder", nargs="?", type=Path, default=DATA_DIR,
-        help="Path to the extracted Data_Prep_and_Scores folder",
+        help="Data folder with the Walmart catalog, category trends and Person 2 full tag JSON",
     )
     arguments = parser.parse_args()
+    print("Standalone benchmark with the bundled Walmart snapshot and Person 2 gift tags.")
+    categories_by_id = check_catalog_coverage(arguments.data_folder)
     check_delivery_rules()
     check_snapshot_delivery(arguments.data_folder)
-    check_state_and_month(arguments.data_folder)
-    evaluate_rankings(arguments.data_folder)
+    check_state_and_month(arguments.data_folder, categories_by_id)
+    evaluate_rankings(arguments.data_folder, catalog_size=len(categories_by_id))

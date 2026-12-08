@@ -16,10 +16,14 @@ from urllib.parse import parse_qs, quote, urlencode, urlsplit
 from gift_recommender import _number, _tags
 from product_matches import load_product_signals
 from walmart_catalog import load_walmart_products
+from team_tags import load_team_tags
+from fulfillment import fresh_offers, metrics, estimate, offer_fields, DEMO_ZIPS
 from walmart_recommender import recommend_walmart
+from walmart_links import decision, similar_listing
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
+CATALOG_DATA = ROOT / "app_catalog"
 WEB = ROOT / "web"
 DB = ROOT / "gift_together.sqlite3"
 OCCASIONS = ("birthday", "holiday", "anniversary", "graduation", "housewarming", "wedding", "thank you", "just because")
@@ -169,33 +173,51 @@ def shopping_links(item):
     source = item.get("url")
     retailer = retailer_for(source)
     if retailer != "Walmart":
-        return {"url":source,"retailer":retailer,"search_url":None,"alternatives":[]}
-
-    item_id = item["product_id"]
-    overrides = walmart_link_overrides()
-    if item_id in overrides and overrides[item_id] is None:
-        listing = None
-    elif item_id in overrides and retailer_for(overrides[item_id]) == "Walmart":
-        listing = overrides[item_id]
-    else:
-        parsed = urlsplit(source)
-        listing_id = parsed.path.rstrip("/").rsplit("/",1)[-1]
-        listing = f"https://www.walmart.com/ip/{item_id}" if (
-            re.fullmatch(r"[0-9]+",item_id) and listing_id == item_id and parsed.netloc != "business.walmart.com"
-        ) else source
+        return {"url":source,"retailer":retailer,"search_url":None,"alternatives":[],
+                "walmart_listing_status":"not_applicable"}
+    listing,status,note = decision(DATA,item)
 
     # Keep model names in the first part of the title and drop long catalog suffixes.
     title = re.split(r"\s*\|\s*|\s+[–—]\s+",item["title"],maxsplit=1)[0]
     query = " ".join(title.split()[:12])[:140].strip(" ,;:-") or item["title"][:140]
     search_url = "https://www.walmart.com/search?" + urlencode({"q":query})
     return {"url":listing,"retailer":retailer,"search_url":search_url,
-            "alternatives":retailer_alternatives(item,query)}
+            "alternatives":retailer_alternatives(item,query),
+            "walmart_listing_status":status,"walmart_listing_note":note,
+            "walmart_similar_listing":similar_listing(DATA,item)}
+
+
+def link_priority(item):
+    if retailer_for(item.get("url"))!="Walmart":
+        return 1
+    return {"found":0,"unverified":2,"unavailable":3}[decision(DATA,item)[1]]
+
+
+@lru_cache(maxsize=1)
+def active_tags():
+    """The full team tags take precedence over supplemental demo tags."""
+    team = load_team_tags(CATALOG_DATA)
+    if team is None:
+        raise FileNotFoundError("Missing full-catalog team tags; rerun the notebook data cells.")
+    extras = optional_json("catalog_tags.json")
+    return {**extras, **{key: {**value, "standard_category": value.get("standard_category") or ""}
+                          for key, value in team.items()}}
+
+
+def category_overrides():
+    # Missing/blank team category is intentional, not an invitation to infer one.
+    return {key: value.get("standard_category") or "" for key, value in active_tags().items()
+            if "standard_category" in value}
+
+
+def gift_eligible(product_id):
+    return product_id in catalog() and active_tags().get(product_id, {}).get("gift_suitable") is not False
 
 
 @lru_cache(maxsize=1)
 def catalog():
     return {
-        item["product_id"]:item for item in load_walmart_products(DATA)
+        item["product_id"]:item for item in load_walmart_products(CATALOG_DATA, categories_by_id=category_overrides())
         if retailer_for(item["url"]) and _number(item["price"]) is not None
     }
 
@@ -222,8 +244,9 @@ def authorized_cart_url(url):
 
 def shop_item(item):
     keys = ("product_id","title","price","url","category","rating","review_count",
-            "popularity_score","trend_scope","trend_signals")
+            "popularity_score","trend_scope","trend_signals","category_provenance")
     result = {key:item.get(key) for key in keys}
+    result["gift_suitable"] = active_tags().get(item["product_id"],{}).get("gift_suitable")
     result.update(shopping_links(item))
     try:
         image = urlsplit(item.get("image_url") or "")
@@ -236,13 +259,27 @@ def shop_item(item):
 
 @lru_cache(maxsize=48)
 def popular_catalog(state, month):
-    tags = optional_json("catalog_tags.json")
-    categories = {key:value["standard_category"] for key,value in tags.items() if value.get("standard_category")}
-    items = [item for item in load_walmart_products(DATA,state=state,month=month,categories_by_id=categories)
-             if item["product_id"] in catalog() and tags.get(item["product_id"],{}).get("gift_suitable") is not False]
+    items = [item for item in load_walmart_products(CATALOG_DATA,state=state,month=month,categories_by_id=category_overrides())
+             if gift_eligible(item["product_id"])]
     items.sort(key=lambda row: (row["popularity_score"] is None,-(row["popularity_score"] or 0),
         -(row["rating"] or 0),-(row["review_count"] or 0),row["title"].casefold(),row["product_id"]))
     return items
+
+
+def zip_field(data):
+    zip_code = required_text(data,"zip",5)
+    if zip_code and not re.fullmatch(r"\d{5}",zip_code):
+        raise APIError(400,"Enter a five-digit ZIP code.")
+    return zip_code
+
+
+def zip_offers(zip_code):
+    return fresh_offers(DATA / "fulfillment_by_zip.json", zip_code)
+
+
+def fulfillment_summary(zip_code, offers):
+    return {"zip":zip_code,"checked_count":len(offers),
+            "demo_zip":zip_code in DEMO_ZIPS}
 
 
 def shop_results(data):
@@ -254,13 +291,22 @@ def shop_results(data):
         raise APIError(400,"Choose a valid page of products.")
     category = required_text(data,"category",100)
     search = required_text(data,"search",100).casefold()
-    items = popular_catalog(state,month)
-    categories = sorted({item["category"] or "Other gifts" for item in items})
+    zip_code = zip_field(data)
+    offers = zip_offers(zip_code)
+    items = [dict(item, **metrics(offers.get(item["product_id"],{})))
+             for item in popular_catalog(state,month)
+             if offers.get(item["product_id"],{}).get("available") is not False]
+    items.sort(key=lambda row: (row["popularity_score"] is None,-(row["popularity_score"] or 0),
+        -(row["rating"] or 0),-(row["review_count"] or 0),row["title"].casefold(),row["product_id"]))
+    items.sort(key=link_priority)  # stable: popularity ordering remains within each link-status group
+    categories = sorted({item["category"] or "Other gifts" for item in items if data.get("verified_only") is not True or link_priority(item)==0})
     matching = [item for item in items
                 if (not category or (item["category"] or "Other gifts") == category)
-                and (not search or search in item["title"].casefold())]
+                and (not search or all(word in item["title"].casefold() for word in search.split()))
+                and (data.get("verified_only") is not True or link_priority(item)==0)]
     return {"categories":categories,"total":len(matching),
-            "items":[shop_item(item) for item in matching[offset:offset+24]]}
+            "items":[dict(shop_item(item), **offer_fields(offers.get(item["product_id"]),zip_code))
+                     for item in matching[offset:offset+24]], "fulfillment":fulfillment_summary(zip_code,offers)}
 
 
 def cart_items(data, db, token):
@@ -279,7 +325,7 @@ def cart_items(data, db, token):
             continue
         item = shop_item(catalog()[key])
         # A retired or manually remapped listing must not reuse an old cart offer.
-        old_cart_url = direct_links.get(key) if key not in walmart_link_overrides() and item["url"] else None
+        old_cart_url = direct_links.get(key) if key not in walmart_link_overrides() and item["url"] and item.get("walmart_listing_status")=="found" else None
         result.append(dict(item,cart_url=authorized_cart_url(old_cart_url),gift_note=notes.get(key)))
     return result
 
@@ -337,19 +383,29 @@ def event_details(data):
     if not title or not host or occasion not in OCCASIONS or style not in (*STYLES,""):
         raise APIError(400,"Enter an event name, a recipient, and a valid occasion.")
     clues = data.get("clues",[])
-    if not isinstance(clues,list) or not all(isinstance(clue,dict) for clue in clues) or len(clues)>12:
-        raise APIError(400,"Add up to 12 gift clues.")
+    if not isinstance(clues,list) or not all(isinstance(clue,dict) for clue in clues) or len(clues)>60:
+        raise APIError(400,"Add up to 60 gifts and clues in total.")
+    guests = data.get("guest_count",0)
+    if guests in ("",None):
+        guests = 0
+    if isinstance(guests,bool) or not str(guests).isdigit() or not 0 <= int(guests) <= 1000:
+        raise APIError(400,"Enter an expected guest count from 0 to 1,000.")
     valid = []
+    seen_products = set()
     for clue in clues:
         hint = required_text(clue,"hint",120)
         product = required_text(clue,"product_id",80)
         interests = required_text(clue,"interests",100)
         if not hint and not product:
             continue
-        if product and product not in catalog():
-            raise APIError(400,"Choose a product from the Walmart catalog.")
-        valid.append({"hint":hint or catalog()[product]["title"],"product_id":product,"interests":interests})
-    return {"title":title,"host":host,"organizer":organizer,"occasion":occasion,"style":style,"clues":valid,
+        if product:
+            if not gift_eligible(product):
+                raise APIError(400,"Choose an eligible product from the catalog.")
+            if product in seen_products:
+                raise APIError(400,"Add each exact gift only once.")
+            seen_products.add(product)
+        valid.append({"hint":hint or catalog()[product]["title"][:120],"product_id":product,"interests":interests})
+    return {"title":title,"host":host,"organizer":organizer,"occasion":occasion,"style":style,"clues":valid,"guest_count":int(guests),
             "date":date_field(data,"date"),"listed":data.get("listed") is True,
             "note":required_text(data,"note",320),"interests":required_text(data,"interests",150)}
 
@@ -378,8 +434,9 @@ def clue_suggestions(data):
         raise APIError(400,"Enter a clue budget between $1 and $10,000.")
     interests = _tags(details["interests"])
     month = date.fromisoformat(details["date"]).month if details["date"] else date.today().month
-    items = recommend_walmart(DATA,{"budget":budget,"interests":sorted(interests | _tags(details["style"])),
-      "occasion":details["occasion"],"month":month},limit=sys.maxsize,tags_by_id=optional_json("catalog_tags.json"))
+    items = recommend_walmart(CATALOG_DATA,{"budget":budget,"interests":sorted(interests),
+      "occasion":details["occasion"],"month":month},limit=sys.maxsize,tags_by_id=active_tags())
+    items.sort(key=link_priority)
     result = []
     seen_categories = set()
     for item in items:
@@ -436,10 +493,10 @@ def recommend_for_guest(db, record, data):
     if index is not None and (type(index) is not int or not 0 <= index < len(details["clues"])):
         raise APIError(400,"Select a current gift clue.")
     clue = details["clues"][index] if index is not None else {}
+    exact_ids = {c["product_id"] for c in details["clues"] if c.get("product_id")}
+    exact_only = data.get("exact_only") is True
     state = required_text(data,"state",2).upper()
-    zip_code = required_text(data,"zip",5)
-    if zip_code and not re.fullmatch(r"\d{5}",zip_code):
-        raise APIError(400,"Enter a five-digit ZIP code.")
+    zip_code = zip_field(data)
     budget = _number(data.get("budget"))
     deadline = date_field(data,"deadline")
     method = required_text(data,"method",12,"any")
@@ -451,25 +508,25 @@ def recommend_for_guest(db, record, data):
     if trend_month is not None and (type(trend_month) is not int or not 1 <= trend_month <= 12):
         raise APIError(400,"Select a valid trend month.")
     selected_interests = _tags(required_text(data,"refine",150)) or _tags(clue.get("interests")) or _tags(details["interests"])
-    interests = sorted(selected_interests | _tags(details["style"]))
+    interests = sorted(selected_interests)
     request = {"budget":budget,"state":state,"month":trend_month,
                "delivery_by":deadline,"interests":interests,"occasion":details["occasion"]}
-    tags = optional_json("catalog_tags.json")
+    tags = active_tags()
     known_methods = optional_json("catalog_methods.json")
-    location = optional_json("fulfillment_by_zip.json").get(zip_code,{}) if zip_code else {}
-    # Fulfillment expires at the source-provided timestamp (UTC ISO 8601).
+    offers = zip_offers(zip_code)
     fulfillment = {}
-    for item_id,offer in location.items():
-        if offer.get("valid_until","") <= stamp():
-            continue
-        if method == "any" or method in offer.get("methods",[]):
-            dates = offer.get("dates_by_method",{})
-            if method != "any" and dates:
-                fulfillment[item_id] = {**offer,"delivery_date":dates.get(method)}
-            else:
-                fulfillment[item_id] = offer
-    products = recommend_walmart(DATA,request,limit=sys.maxsize,
+    for item_id, offer in offers.items():
+        # Keep negative stock evidence even for a different delivery method.
+        methods = offer.get("methods",[])
+        unavailable = offer.get("available") is False or (
+            offer.get("available") is True and method != "any" and method not in methods)
+        arrival,_ = estimate(offer,method)
+        fulfillment[item_id] = {**offer, "available":False if unavailable else offer.get("available"),
+                                "delivery_date":arrival}
+    overrides = {key:metrics(offer) for key,offer in offers.items() if offer.get("available") is True}
+    products = recommend_walmart(CATALOG_DATA,request,limit=sys.maxsize,
         tags_by_id=tags,product_signals_by_id=verified_signals(),fulfillment_by_id=fulfillment,
+        product_overrides_by_id=overrides,
         allow_unknown_delivery=not (deadline and data.get("strict") is True),
         strategy="popularity" if data.get("strategy") == "popularity" else "personalized")
     blocked = {row["product_id"] for row in outstanding(db,record["event_id"])}
@@ -481,26 +538,44 @@ def recommend_for_guest(db, record, data):
             method in known_methods.get(item["product_id"],[]) or
             (method == "shipping" and item["product_id"] not in known_methods)
         ))
+        and (not exact_only or item["product_id"] in exact_ids)
         and (not exact_id or item["product_id"] == exact_id)
-        and (exact_id or not selected_interests or selected_interests &
+        and (exact_only or exact_id or not selected_interests or selected_interests &
              (_tags(item["interest_tags"]) | _tags(item["category"])))
     ]
+    if not exact_only and not exact_id:
+        # Keep deadline-confirmed items ahead of unknown delivery; sort by
+        # listing evidence within the same deadline group, then original rank.
+        eligible.sort(key=lambda item:(item["delivery_status"]=="unknown",link_priority(item)))
+    if data.get("verified_only") is True and not exact_id and not exact_only:
+        eligible=[item for item in eligible if link_priority(item)==0]
     keys = ("product_id","title","price","url","category","description","reasons","trend_signals","popularity_score",
-            "trend_scope","trend_month","trend_state","delivery_status","delivery_date","availability_status","matched_product_trends")
-    return {"total":len(eligible),"items":[dict({key:item.get(key) for key in keys} | shopping_links(item),
+            "trend_scope","trend_month","trend_state","delivery_status","delivery_date","availability_status","matched_product_trends",
+            "gift_suitable","tag_source","category_provenance","interest_tags","occasion_tags","score","image_url","rating","review_count")
+    return {"total":len(eligible),"fulfillment":fulfillment_summary(zip_code,offers),
+        "items":[dict({key:item.get(key) for key in keys} | shopping_links(item) |
+                      offer_fields(offers.get(item["product_id"]),zip_code,method),
         method_label=", ".join(fulfillment.get(item["product_id"],{}).get("methods",[])
-                          or known_methods.get(item["product_id"],[]))) for item in eligible[:30]]}
+                          or known_methods.get(item["product_id"],[]))) for item in eligible[:60 if exact_only else 30]]}
 
 
 def change_gift(db, record, data):
     action = data.get("action")
     item_id = required_text(data,"product_id",80)
-    if (action == "reserve" and item_id not in catalog()) or action not in ("reserve","confirm","release","note"):
+    if (action == "reserve" and not gift_eligible(item_id)) or action not in ("reserve","confirm","release","note"):
         raise APIError(400,"Choose a listed product and a valid action.")
     party, guest = record["event_id"],record["token_hash"]
     db.execute("BEGIN IMMEDIATE")
     db.execute("DELETE FROM gifts WHERE event_id=? AND status='reserved' AND expires<=?",(party,stamp()))
     if action == "reserve":
+        zip_code = zip_field(data)
+        method = required_text(data,"method",12,"any")
+        if method not in (*METHODS,"any"):
+            raise APIError(400,"Choose a delivery method.")
+        offer = zip_offers(zip_code).get(item_id,{})
+        if offer.get("available") is False or (offer.get("available") is True and
+                method != "any" and method not in offer.get("methods",[])):
+            raise APIError(409,"This listing is no longer available for your chosen fulfillment method.")
         expires = (datetime.now(timezone.utc) + timedelta(hours=24)).isoformat(timespec="seconds")
         result = db.execute("INSERT OR IGNORE INTO gifts VALUES (?,?,?,'reserved',?)",(party,item_id,guest,expires))
     elif action == "confirm":
@@ -571,7 +646,11 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/event" and self.command == "GET":
             return event_view(db,member(db,token))
         if path == "/api/catalog" and self.command == "GET":
-            return [{"id":item["product_id"],"title":item["title"]} for item in catalog().values()]
+            return [{"id":item["product_id"],"title":item["title"],"price":item["price"],
+                     "walmart_listing_status":shopping_links(item)["walmart_listing_status"],
+                     "category":item["category"],"keywords":" ".join([item.get("brand") or "",
+                       *active_tags().get(item["product_id"],{}).get("interest_tags",[])])}
+                    for item in sorted(catalog().values(),key=link_priority) if gift_eligible(item["product_id"])]
         if path == "/api/edit" and self.command == "POST":
             record = member(db,token,"host")
             db.execute("UPDATE events SET details=? WHERE id=?",(json.dumps(event_details(data)),record["event_id"]))

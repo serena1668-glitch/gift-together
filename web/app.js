@@ -117,6 +117,7 @@ function editor(event={},products=[]) {
     '</select></label><label>Gifting personality<select name="style"><option value="">Choose a style (optional)</option>' +
     styles.map(x=>option(x,event.style)).join('') + '</select></label></div>' +
     label('Recipient interests (comma separated)','interests',event.interests,150) +
+    '<label>Expected number of guests (optional)<input name="guest_count" id="guest-count" type="number" min="0" max="1000" step="1" value="' + escapeHtml(event.guest_count || '') + '" placeholder="e.g. 5"></label>' +
     '<details class="data-note"><summary>Saved preferences</summary><div class="bar preference-buttons">' +
     '<button type="button" class="minor" id="save-profile">Save on this device</button>' +
     '<button type="button" class="minor" id="load-profile">Use saved preferences</button>' +
@@ -125,19 +126,27 @@ function editor(event={},products=[]) {
     '<label class="check"><input type="checkbox" name="listed"' + ((event.listed ?? !current)?' checked':'') +
     '> Let guests find this event by name or host</label><p class="detail">Without listing, guests can still join using the event ID or invite link.</p>' +
     '<label>Note for guests<textarea name="note" maxlength="320">' + escapeHtml(event.note) + '</textarea></label>' +
-    '<h3>Gift clues</h3><p class="muted">Give guests a theme to explore or choose a specific gift.</p>' +
+    '<section class="exact-picker stack"><h3>Exact gift selection</h3><p class="muted">Build a wishlist before sharing the event. Choose more gifts than invited guests so everyone has options.</p>' +
+    '<label>Search products by name or keyword<input type="search" id="exact-search" placeholder="e.g. coffee, yoga, headphones" autocomplete="off" maxlength="100"></label>' +
+    '<label class="check"><input type="checkbox" id="exact-archive"> Include historical gift ideas</label>' +
+    '<div id="exact-results" class="stack" aria-live="polite"></div><div id="exact-count" class="data-note" role="status"></div><div id="exact-selected" class="stack"></div></section>' +
+    '<h3>Gift clues</h3><p class="muted">Give guests a theme to explore, or add exact recommendations to the wishlist above.</p>' +
     '<div class="bar"><label>Suggestion budget ($)<input name="clue_budget" type="number" min="1" max="10000" value="40"></label>' +
     '<button type="button" class="minor" id="generate-clues">Suggest gift clues</button></div><div id="suggested-clues" class="stack" aria-live="polite"></div>' +
     '<div id="edit-clues" class="stack"></div><div class="bar"><button type="button" class="minor" id="add-clue">Add a clue</button>' +
     '<button>' + (current ? 'Save event' : 'Create event') + '</button></div></form></section>';
   byId('add-clue').onclick = ()=>{
-    if (editing.clues.length >= 12) { notice('Each event can have up to 12 clues.'); return; }
+    if (editing.clues.length >= 60) { notice('Each event can have up to 60 gifts and clues.'); return; }
     editing.clues.push({hint:'',interests:'',product_id:''});
     renderClues();
-    byId('edit-clues').lastElementChild.querySelector('input').focus();
+    byId('edit-clues').lastElementChild?.querySelector('input')?.focus();
   };
   const eventForm=byId('event-form');
   profileActions(eventForm);
+  byId('exact-search').oninput=renderExactSearch;
+  byId('exact-archive').onchange=renderExactSearch;
+  byId('exact-search').onkeydown=e=>{if(e.key==='Enter') e.preventDefault();};
+  byId('guest-count').oninput=renderExactCount;
   byId('generate-clues').onclick=()=>generateClues(eventForm);
   eventForm.onsubmit = async e=>{
     e.preventDefault();
@@ -189,33 +198,77 @@ async function generateClues(form) {
     target.onclick=e=>{
       const action=e.target.closest('[data-hint],[data-exact]');
       if (!action) return;
-      if (editing.clues.length>=12) { notice('Each event can have up to 12 clues.'); return; }
+      if (editing.clues.length>=60) { notice('Each event can have up to 60 gifts and clues.'); return; }
       const idea=ideas[Number(action.dataset.hint ?? action.dataset.exact)];
       const exact=action.dataset.exact!==undefined;
-      editing.clues.push({hint:(exact?idea.title:idea.hint).slice(0,120), interests:idea.interests, product_id:exact?idea.product_id:''});
+      if (exact) { addExact({id:idea.product_id,title:idea.title},idea.interests); return; }
+      editing.clues.push({hint:idea.hint.slice(0,120), interests:idea.interests, product_id:''});
       renderClues();
       notice('Clue added. You can edit it before saving.');
     };
   } catch(error) { target.textContent=error.message; }
   finally { button.disabled=false; }
 }
+function addExact(product,interests='') {
+  if (editing.clues.some(clue=>clue.product_id===product.id)) { notice('This exact gift is already selected.'); return; }
+  if (editing.clues.length>=60) { notice('Each event can have up to 60 gifts and clues.'); return; }
+  editing.clues.push({hint:product.title.slice(0,120),interests,product_id:product.id});
+  renderClues();
+  notice('Exact gift added to your wishlist.');
+}
+function renderExactCount() {
+  const count=editing.clues.filter(clue=>clue.product_id).length;
+  const guests=Number(byId('guest-count').value)||0;
+  byId('exact-count').textContent=count + ' exact gift' + (count===1?'':'s') + ' selected' +
+    (guests ? ' · ' + guests + ' expected guest' + (guests===1?'':'s') + '. ' +
+      (count>guests ? 'Great! Guests have extra options.' : 'Try adding at least ' + (guests+1-count) + ' more for flexibility.') :
+      '. Add your expected guest count to see how many extra options to choose.');
+}
+function listingShort(p) {
+  if (p && walmartBroken(p.id)) return 'Not available on Walmart';
+  return ({found:'Walmart listing found',unavailable:'Not available on Walmart',unverified:'Walmart listing unverified'})[p?.walmart_listing_status] || 'Other retailer';
+}
+function renderExactSearch() {
+  const target=byId('exact-results');
+  const words=byId('exact-search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) { target.innerHTML='<p class="detail">Type a product name or keyword to search the catalog.</p>'; return; }
+  const chosen=new Set(editing.clues.map(c=>c.product_id));
+  const matches=editing.products.filter(p=>(byId('exact-archive').checked || (p.walmart_listing_status==='found' && !walmartBroken(p.id))) && words.every(w=>[p.title,p.category,p.keywords,p.id].join(' ').toLowerCase().includes(w)));
+  target.innerHTML=matches.length ? '<p class="detail">' + matches.length + ' matches' + (matches.length>12?' · Showing first 12; refine your search':'') + '</p>' +
+    matches.slice(0,12).map(p=>'<article class="exact-result bar spread"><div><strong>' + escapeHtml(p.title) +
+      '</strong><p class="detail">' + escapeHtml(p.category || 'Other gifts') + ' · ' + usd(p.price) + ' reference price · ' + escapeHtml(listingShort(p)) + '</p></div><button type="button" class="minor" data-add-exact="' +
+      escapeHtml(p.id) + '"' + (chosen.has(p.id)?' disabled':'') + '>' + (chosen.has(p.id)?'Selected':'Add gift') + '</button></article>').join('') :
+    '<p class="detail">No matching current gifts. Try another keyword or include historical gift ideas.</p>';
+  target.onclick=e=>{
+    const btn=e.target.closest('[data-add-exact]');
+    if (btn) { const p=editing.products.find(p=>p.id===btn.dataset.addExact); if(p) addExact(p); }
+  };
+}
 function renderClues() {
   const target = byId('edit-clues');
-  target.innerHTML = editing.clues.map((clue,i)=>'<div class="clue-editor form" data-index="' + i + '">' +
+  const selected=byId('exact-selected');
+  selected.innerHTML=editing.clues.map((clue,i)=>({clue,i})).filter(x=>x.clue.product_id).map(({clue,i})=>{
+    const product=editing.products.find(p=>p.id===clue.product_id);
+    return '<article class="exact-result bar spread"><div><strong>' + escapeHtml(product?.title || clue.hint) +
+      '</strong><p class="detail">' + (product ? escapeHtml(product.category || 'Other gifts') + ' · ' + usd(product.price) + ' reference price · ' + escapeHtml(listingShort(product)) : 'Previously selected listing') +
+      '</p></div><button type="button" class="minor" data-remove="' + i + '">Remove</button></article>';
+  }).join('') || '<p class="detail">No exact gifts selected yet.</p>';
+  target.innerHTML = editing.clues.map((clue,i)=>({clue,i})).filter(x=>!x.clue.product_id).map(({clue,i})=>'<div class="clue-editor form" data-index="' + i + '">' +
     label('Gift clue','hint',clue.hint,120) + label('Clue interests (optional)','interests',clue.interests,100) +
-    (editing.products.length ? '<label>Exact gift (optional)<select name="product_id"><option value="">Surprise me</option>' +
-    editing.products.map(p=>'<option value="' + escapeHtml(p.id) + '"' + (clue.product_id===p.id?' selected':'') +
-    '>' + escapeHtml(p.title) + '</option>').join('') + '</select></label>' : '') +
     '<button type="button" class="minor" data-remove="' + i + '">Remove clue</button></div>').join('');
   target.oninput = e=>{
     const wrapper=e.target.closest('[data-index]');
     if (wrapper && e.target.name) editing.clues[Number(wrapper.dataset.index)][e.target.name]=e.target.value;
   };
-  target.onclick = e=>{
-    if (e.target.dataset.remove === undefined) return;
-    editing.clues.splice(Number(e.target.dataset.remove),1);
+  const remove=e=>{
+    const btn=e.target.closest('[data-remove]');
+    if (!btn) return;
+    editing.clues.splice(Number(btn.dataset.remove),1);
     renderClues();
   };
+  target.onclick=selected.onclick=remove;
+  renderExactCount();
+  renderExactSearch();
 }
 function join() {
   byId('page').innerHTML = '<section class="panel narrow stack"><h2>Guest view</h2>' +
@@ -269,17 +322,20 @@ function guestPage() {
     '<label>Shopping month<select name="month"><option value="">Use deadline or current month</option>' +
     Array.from({length:12},(_,i)=>'<option value="' + (i+1) + '">' + new Intl.DateTimeFormat('en',{month:'long'}).format(new Date(2026,i,1)) + '</option>').join('') + '</select></label>' +
     '<label class="check"><input type="checkbox" name="strict"> Require an on-time delivery estimate</label>' +
+    '<label class="check"><input type="checkbox" name="verified_only" checked> Walmart listings found only</label>' +
     '<label>Ranking<select name="strategy"><option value="personalized">Personalized matches</option><option value="popularity">Category popularity</option></select></label>' +
     '<button>Find gifts</button></form><details class="data-note"><summary>Shopping preferences</summary><div class="bar preference-buttons">' +
     '<button type="button" class="minor" id="save-shopper">Save filters</button><button type="button" class="minor" id="delete-shopper">Delete saved filters</button></div></details>' +
-    '<p class="detail">Budget uses reference prices. Retailers confirm stock, prices, tax, delivery and pickup.</p></aside>' +
+    '<p class="detail">ZIP checks: 94720 (Berkeley), 10001 (New York), 59601 (Helena). Recent observed prices and availability are used when present; other listings use reference prices. Retailers confirm final details.</p></aside>' +
     '<section class="stack"><h2>Gift clues</h2><div class="clues" id="clues"></div><h2>Recommended gifts</h2>' +
     '<div id="results" tabindex="-1" aria-live="polite"></div></section></div><section class="claims panel stack"><div class="bar spread">' +
     '<h2>Guest gift activity</h2><button type="button" class="minor" id="refresh">Refresh</button></div>' +
     '<p class="muted">Other guests’ names are hidden. Reservations last 24 hours. Mark your gift as bought after checkout.</p><div id="claims"></div></section>';
-  const form=byId('filters'), fields=['budget','state','method','refine','strategy'];
+  const form=byId('filters'), fields=['budget','state','zip','method','refine','strategy'];
   const saved=deviceData(SHOPPER_KEY,{});
   for (const key of fields) if (saved[key]) form.elements.namedItem(key).value=saved[key];
+  form.elements.zip.oninput=()=>syncZipState(form);
+  syncZipState(form);
   form.onsubmit = e=>{e.preventDefault(); findGifts();};
   byId('save-shopper').onclick=()=>{
     if (!form.reportValidity()) return;
@@ -301,18 +357,30 @@ function guestPage() {
 let chosenClue=null;
 function renderGuestClues() {
   const c = current.event.clues;
-  if (chosenClue===null || chosenClue>=c.length) chosenClue=c.findIndex(clue=>!clue.product_id);
-  if (chosenClue===-1 && c.length) chosenClue=0;
-  byId('clues').innerHTML = c.length ? c.map((clue,i)=>'<button class="clue" type="button" data-clue="' + i +
-    '" aria-pressed="' + (i===chosenClue) + '">' + escapeHtml(clue.hint) +
-    '<span>' + (clue.product_id?'♥ I’d love this':'✦ Surprise me') + '</span></button>').join('') :
-    '<p class="muted">Your host has shared their interests for you to explore.</p>';
+  const exact=c.filter(clue=>clue.product_id);
+  const blocked=new Map(current.activity.map(item=>[item.product_id,item]));
+  if (chosenClue===null || (typeof chosenClue==='number' && (chosenClue>=c.length ||
+      (c[chosenClue]?.product_id && blocked.has(c[chosenClue].product_id))))) {
+    const theme=c.findIndex(clue=>!clue.product_id);
+    chosenClue=exact.length?'exact':theme;
+  }
+  if (chosenClue==='exact' && !exact.length) chosenClue=c.findIndex(clue=>!clue.product_id);
+  const remaining=exact.filter(clue=>!blocked.has(clue.product_id)).length;
+  byId('clues').innerHTML = (exact.length ? '<button class="clue" type="button" data-clue="exact" aria-pressed="' +
+    (chosenClue==='exact') + '">All exact gifts<span>' + remaining + ' of ' + exact.length + ' not reserved or bought</span></button>' : '') +
+    (c.length ? c.map((clue,i)=>{
+      const claim=blocked.get(clue.product_id);
+      const status=claim ? (claim.status==='bought'?'Already bought':'Reserved') + (claim.mine?' by you':' by another guest') :
+        (clue.product_id?'♥ I’d love this':'✦ Surprise me');
+      return '<button class="clue" type="button" data-clue="' + i + '" aria-pressed="' + (i===chosenClue) +
+        '"' + (claim?' disabled':'') + '>' + escapeHtml(clue.hint) + '<span>' + escapeHtml(status) + '</span></button>';
+    }).join('') : '<p class="muted">Your host has shared their interests for you to explore.</p>');
   byId('clues').onclick=e=>{
     const btn=e.target.closest('[data-clue]');
-    if (!btn) return;
-    chosenClue=Number(btn.dataset.clue);
+    if (!btn || btn.disabled) return;
+    chosenClue=btn.dataset.clue==='exact'?'exact':Number(btn.dataset.clue);
     renderGuestClues();
-    byId('clues').querySelector('[aria-pressed=true]').focus();
+    byId('clues').querySelector('[aria-pressed=true]')?.focus();
     findGifts();
   };
 }
@@ -337,15 +405,15 @@ async function refreshGuest(explicit=false) {
   const differentEvent=JSON.stringify(current.event)!==JSON.stringify(updated.event);
   const differentActivity=JSON.stringify(current.activity)!==JSON.stringify(updated.activity);
   current=updated;
-  if (differentEvent) { hero(current.event); renderGuestClues(); }
-  if (differentActivity) activity();
+  if (differentEvent) { chosenClue=null; hero(current.event); renderGuestClues(); }
+  if (differentActivity) { activity(); renderGuestClues(); }
   if (explicit || differentEvent || differentActivity) await findGifts({quiet:!explicit});
 }
 async function findGifts({quiet=false}={}) {
   const data = new FormData(byId('filters'));
   const now=new Date();
-  const request = {clue:chosenClue>=0?chosenClue:null,budget:Number(data.get('budget')),state:data.get('state'),zip:data.get('zip'),
-    deadline:data.get('deadline'),strict:data.has('strict'),strategy:data.get('strategy'),
+  const request = {clue:typeof chosenClue==='number'&&chosenClue>=0?chosenClue:null,exact_only:chosenClue==='exact',budget:Number(data.get('budget')),state:data.get('state'),zip:data.get('zip'),
+    deadline:data.get('deadline'),strict:data.has('strict'),verified_only:data.has('verified_only'),strategy:data.get('strategy'),
     method:data.get('method'), refine:data.get('refine'),
     month:Number(data.get('month')) || (data.get('deadline')?null:now.getMonth()+1)};
   const version=++queryId;
@@ -364,17 +432,18 @@ async function findGifts({quiet=false}={}) {
 function renderResults(expanded) {
   const items=expanded?results.items:results.items.slice(0,3);
   const target=byId('results');
+  const banner=fulfillmentSummary(results.fulfillment);
   if (!items.length) {
-    target.innerHTML='<p class="empty">' + (lastQuery.deadline && lastQuery.strict ?
+    target.innerHTML=banner+'<p class="empty">' + (lastQuery.deadline && lastQuery.strict ?
       'No gifts have an available on-time estimate. Uncheck the estimate requirement to see gifts with delivery to verify.' :
       'No available gift matches these choices. Try another clue, raise the budget, or check guest activity.') + '</p>';
     return;
   }
-  target.innerHTML='<div class="cards">' + items.map(item=>'<article class="card"><span class="tag">' + escapeHtml(item.category || 'Walmart') +
+  target.innerHTML=banner+'<div class="cards">' + items.map(item=>'<article class="card"><span class="tag">' + escapeHtml(item.category || 'Other gifts') +
     '</span><h3>' + escapeHtml(item.title) + '</h3><p class="price">' + usd(item.price) +
-    ' <span class="detail">reference price</span></p><p class="detail">' + (item.delivery_status === 'confirmed' ?
-    'Estimated fulfillment ' + escapeHtml(item.delivery_date) : (item.method_label?escapeHtml(item.method_label) + ' · ':'') + 'Check timing at retailer') + '</p>' +
-    '<details class="detail"><summary>Why it fits</summary><p>' + escapeHtml((item.reasons||[]).join(' ')) + '</p>' +
+    ' <span class="detail">' + (item.live_price?'observed price':'reference price') + '</span></p><p class="detail">' + (item.delivery_status === 'confirmed' ?
+    'Estimated ' + escapeHtml(item.estimated_method || 'fulfillment') + ' · ' + escapeHtml(item.delivery_date) : (item.method_label?escapeHtml(item.method_label) + ' · ':'') + (item.delivery_status === 'unknown' ? 'Delivery date unverified' : 'Check timing at retailer')) + '</p>' +
+    fulfillmentDetails(item) + '<details class="detail"><summary>Why it fits</summary><p>' + escapeHtml((item.reasons||[]).join(' ')) + '</p>' +
     (item.trend_signals?.length?'<p>Category signals · ' + escapeHtml(item.trend_signals.join(', ')) + '</p>':'') +
     Object.entries(item.matched_product_trends || {}).map(([source,signal])=>
       '<p>Verified ' + escapeHtml(source === 'amazon' ? 'Amazon item' : 'Google query') + ' signal · ' +
@@ -395,8 +464,8 @@ function renderResults(expanded) {
   };
 }
 async function giftAction(action,product_id,note='') {
-  current=await api('gift',{action,product_id,note});
-  activity();
+  current=await api('gift',{action,product_id,note,zip:lastQuery?.zip || '',method:lastQuery?.method || 'any'});
+  activity(); renderGuestClues();
   await findGifts({quiet:true});
   notice({reserve:'Gift reserved for 24 hours.',confirm:'Marked bought for other guests.',release:'Reservation released.'}[action]);
 }

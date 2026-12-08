@@ -36,3 +36,12 @@
 .retailer-options-list{display:grid;gap:7px;margin-top:7px}
 .retailer-option{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .retailer-option .button{padding:5px 9px}
+
+.exact-picker{padding:16px;border:1px solid var(--line);border-radius:14px;background:#f8f9fd}.exact-result{padding:10px 12px;border:1px solid var(--line);background:#fff;border-radius:10px;overflow-wrap:anywhere}.exact-result>div{flex:1;min-width:0}.exact-result button{flex:none}.clue:disabled{cursor:not-allowed;opacity:.55;background:#e8ebf0}.shop-filters{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+@media(max-width:390px){.shop-filters{grid-template-columns:1fr}}
+
+.listing-status{font-size:.8rem;line-height:1.4;color:#4e5b73;flex-basis:100%}.listing-unavailable{color:#a13b26;font-weight:700}.shop-actions .listing-status{margin-top:4px}
+
+.listing-links {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;flex-basis:100%}
+.listing-links .listing-status {width:100%;margin:.15rem 0}
+.listing-report {font-size:.74rem;opacity:.85}

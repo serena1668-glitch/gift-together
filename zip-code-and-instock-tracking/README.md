@@ -49,7 +49,9 @@ What the trial showed:
 
 ## Refreshing the data
 
-The data comes from the Scrape.do Walmart plugin (free plan, about 100 calls). Set the token in your terminal and never commit it.
+The data comes from the Scrape.do Walmart plugin (free plan, about 100 calls).
+
+**Leonard has the Scrape.do API key, and it isn't in this repo.** Ask Leonard to run the fetch. If you need to run it yourself, ask Leonard for the key, set it in your terminal as below, and never commit it. Each successful call uses free credits that are needed for the final run before the presentation.
 
 ```powershell
 $env:SCRAPEDO_TOKEN = "..."

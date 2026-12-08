@@ -1,0 +1,90 @@
+{
+  "Electronics": [
+    "Headphones and Earbuds",
+    "Speakers and Audio",
+    "Cameras and Photography",
+    "Smartphones",
+    "Phone Accessories",
+    "Computers and Tablets",
+    "Computer Accessories",
+    "Smartwatches and Wearables",
+    "TVs and Home Entertainment",
+    "Electronic Accessories"
+  ],
+  "Gaming": [
+    "Gaming Consoles",
+    "Video Games",
+    "Gaming Accessories"
+  ],
+  "Beauty and Personal Care": [
+    "Skincare",
+    "Makeup",
+    "Fragrances",
+    "Haircare",
+    "Personal Care",
+    "Beauty Tools",
+    "Bath and Body"
+  ],
+  "Fashion": [
+    "Clothing",
+    "Footwear",
+    "Jewelry",
+    "Watches",
+    "Bags and Wallets",
+    "Fashion Accessories",
+    "Eyewear"
+  ],
+  "Home and Kitchen": [
+    "Bedding and Blankets",
+    "Home Decor",
+    "Candles and Home Fragrance",
+    "Kitchen Appliances",
+    "Cookware and Bakeware",
+    "Drinkware",
+    "Furniture",
+    "Household Supplies",
+    "Home Lighting",
+    "Kitchen and Dining Accessories",
+    "Home Organization"
+  ],
+  "Sports and Outdoors": [
+    "Fitness Equipment",
+    "Sports Equipment",
+    "Camping and Outdoor Recreation",
+    "Gardening Supplies"
+  ],
+  "Toys and Hobbies": [
+    "Board Games",
+    "Puzzles",
+    "Building Sets",
+    "Toys and Dolls",
+    "Arts and Crafts",
+    "Musical Instruments",
+    "Collectibles",
+    "Science and Educational Kits"
+  ],
+  "Entertainment": [
+    "Books",
+    "Movies and TV",
+    "Music"
+  ],
+  "Food and Drinks": [
+    "Chocolates and Candy",
+    "Snacks and Food",
+    "Coffee and Tea",
+    "Food Gift Baskets",
+    "Other Beverages"
+  ],
+  "Other": [
+    "Pet Supplies",
+    "Baby Products",
+    "Office and School Supplies",
+    "Automotive Accessories",
+    "Tools and Home Improvement",
+    "Health and Wellness",
+    "Seasonal Decorations",
+    "Party Supplies",
+    "Gift Cards",
+    "Flowers and Floral Gifts"
+  ]
+}

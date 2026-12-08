@@ -1,0 +1,940 @@
+{
+  "zips": [
+    {
+      "zip": "94720",
+      "place": "Berkeley, CA",
+      "state": "CA",
+      "why": "Home base"
+    },
+    {
+      "zip": "10001",
+      "place": "New York, NY",
+      "state": "NY",
+      "why": "Dense, East Coast"
+    },
+    {
+      "zip": "59601",
+      "place": "Helena, MT",
+      "state": "MT",
+      "why": "Rural, likely slower delivery"
+    }
+  ],
+  "scenarios": {
+    "camping_birthday_60_CA_dec": {
+      "interests": [
+        "camping"
+      ],
+      "occasion": "birthday",
+      "budget": 60,
+      "state": "CA",
+      "month": 12
+    },
+    "fitness_birthday_45_NY_jun": {
+      "interests": [
+        "fitness"
+      ],
+      "occasion": "birthday",
+      "budget": 45,
+      "state": "NY",
+      "month": 6
+    },
+    "coffee_holiday_30_IL_dec": {
+      "interests": [
+        "coffee"
+      ],
+      "occasion": "holiday",
+      "budget": 30,
+      "state": "IL",
+      "month": 12
+    },
+    "gaming_holiday_100_TX_dec": {
+      "interests": [
+        "gaming"
+      ],
+      "occasion": "holiday",
+      "budget": 100,
+      "state": "TX",
+      "month": 12
+    },
+    "music_holiday_75_NY_dec": {
+      "interests": [
+        "music"
+      ],
+      "occasion": "holiday",
+      "budget": 75,
+      "state": "NY",
+      "month": 12
+    },
+    "cooking_housewarming_50_CA_dec": {
+      "interests": [
+        "cooking",
+        "baking"
+      ],
+      "occasion": "housewarming",
+      "budget": 50,
+      "state": "CA",
+      "month": 12
+    },
+    "pets_holiday_25_MT_dec": {
+      "interests": [
+        "pets"
+      ],
+      "occasion": "holiday",
+      "budget": 25,
+      "state": "MT",
+      "month": 12
+    },
+    "hiking_birthday_150_MT_dec": {
+      "interests": [
+        "hiking",
+        "outdoors"
+      ],
+      "occasion": "birthday",
+      "budget": 150,
+      "state": "MT",
+      "month": 12
+    }
+  },
+  "items": [
+    {
+      "product_id": "6300319037",
+      "title": "Geometric Mountains T-Shirt- Abstract Mountain Camping Tee",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "810281308",
+      "title": "15 L Outdoor Cycling Backpack Waterproof Mountaineering Riding Bag Large Capacity Women Men Breathable Jogging Sport Backpack For Camping Hiking Sport Bag Running Bag",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "hiking_birthday_150_MT_dec",
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "17165310799",
+      "title": "Navy Blue White Ombre Rectangle Tablecloth, Waterproof Elastic Fitted Table Covers for 5 Foot Tables, 30x60inch Decorative Tablecloths for Picnic, Camping, Outdoor, Contemporary Minimalism Stripes",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "354367263",
+      "title": "2 Pack Walkie Talkies Gift Box, 22 Channels 2 Way Radio Toy with Backlit LCD Flashlight, 3 Miles Range for Kids, Outdoor Adventures, Camping, Hiking",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "146679226",
+      "title": "Ekidsbridal Wedding Pageant Rose Petals White Tulle Flower Girl Dress Toddler Junior Bridesmaid Recital Easter Holiday Gown Birthday Girl Dress Communion Formal Clothing Baptism 302T white size 4",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "cooking_housewarming_50_CA_dec",
+        "hiking_birthday_150_MT_dec",
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "19078724436",
+      "title": "Willtoo 2026 Womens Breathable Orthopedic Slip-Ons - Arch Support Tennis & Hiking Shoes, Nurse Shoes for Food Service, Wide Width Birthday Gifts Purple 7.5 Wide",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "17690020052",
+      "title": "DOPASHIRT Sanderson Sisters Hocus Pocus Shirt, Vintage Hal.Low.Een Witc.H Tee, 1993 Salem Magic T-Shirt, Spooky Season Tee Unisex S-5XL Hot Trending Shirt, Vintage Birthday Gift",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "18124560463",
+      "title": "Disney Lilo & Stitch Tropical Party It’s My Birthday - Pullover Hoodie for Adults - Customized-Athletic Heather",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "318983001",
+      "title": "Inktastic 3rd Birthday Purple Dragon Breathing Fire Toddler Long Sleeve T-Shirt Unisex Pink 5/6T",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "5032582798",
+      "title": "Baqcunre Midi Dresses For Women Womens Fashion Dress Solid Color Short Sleeve V Neck Mid Length Dress Womens Dresses Birthday Dress Hot Pink Dress L",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "5051962573",
+      "title": "Wassery Baby Girls Birthday Party Dress Toddler Girls Rib Knit 3D Flower Long Sleeve Princess Dress Infant Newborn Girls Fall Layered Mesh Tulle A-line Dress",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "774001734",
+      "title": "Awkward Styles God Violin Coffee T Shirt for Men Christian Mens Shirts Christian Clothes for Men Religious Shirt Christian Birthday Gifts Jesus Shirts Coffee Clothing God Violin Coffee Mens Shirt",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "499942008",
+      "title": "Stemless Wine Tumbler Coffee Travel Mug Glass With Lid Legal AF 21st Birthday (Red)",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "19623350091",
+      "title": "Easter Rabbits Cloth Napkins, Watercolor Eggs Cute Bunny Grass Flowers Blue Washable and Reusable Dinner Napkins Set of 2, Table Napkin for Kitchen Party Birthday Wedding Hotel Housewarming 20\"x20\"",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "cooking_housewarming_50_CA_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "633018181",
+      "title": "6Pcs/Set Red Paper Hot Stamping Festival Birthday Lucky Money Envelope Old age package",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "20246415158",
+      "title": "12Pcs Stress Balls Set for Adults and Kids - Squishy Ball Sensory Fidget Toys for Anxiety Relief - Squeeze Ball Party Favors Bulk Pack - Classroom Prize - Birthday Halloween",
+      "sources": [
+        "camping_birthday_60_CA_dec"
+      ]
+    },
+    {
+      "product_id": "907174874",
+      "title": "New,16 Pcs Party Decorations Birthday Party Favors Party Supplies Pack Tableware Napkins Tablecloth Party Blowers Balloons",
+      "sources": [
+        "camping_birthday_60_CA_dec"
+      ]
+    },
+    {
+      "product_id": "17753772748",
+      "title": "DOVU Baseball Lifestyle 101 Apparel Baseball Drip Icecream T-Shirt Unisex S-5XL Hot Trending Shirt, Vintage Birthday Gift",
+      "sources": [
+        "camping_birthday_60_CA_dec",
+        "fitness_birthday_45_NY_jun",
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "1266882813",
+      "title": "TureClos Birthstone Rhinestone Crystal Stainless Steel Silver Jewelry Making DIY Accessories Decorations Pendants for Birthday deep red",
+      "sources": [
+        "camping_birthday_60_CA_dec"
+      ]
+    },
+    {
+      "product_id": "6000772243",
+      "title": "Dreamy Glitters Light Bokeh Wedding Party Backdrop Baby Shower Birthday Decor Portrait Photozone Photography Backgrounds",
+      "sources": [
+        "camping_birthday_60_CA_dec"
+      ]
+    },
+    {
+      "product_id": "5701064825",
+      "title": "COUVER 9 inch Extra Long Thick Sports Wristband / Sweatband, White / Blue / Green, One Size, 1PC",
+      "sources": [
+        "fitness_birthday_45_NY_jun",
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "874741590",
+      "title": "COMFREE Women's High Waist Textured Yoga Pants Tummy Control Ruched Butt Lifting Stretchy Anti Cellulite Workout Leggings Booty Scrunch Tights",
+      "sources": [
+        "fitness_birthday_45_NY_jun",
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "18421215143",
+      "title": "Wlynlyn Mens Sweatpants Baggy Fleece Straight Leg Joggers Drawstring Athletic Workout Gym Trousers with Pockets",
+      "sources": [
+        "fitness_birthday_45_NY_jun",
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "11443512718",
+      "title": "Sweatpants for Men - Turquoise Sea Water Surface Adjustable Elastic Band Mens Joggers With Pockets, Athletic Workout Gym Casual Track Pants for Men",
+      "sources": [
+        "fitness_birthday_45_NY_jun",
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "14907523312",
+      "title": "lcziwo Christmas Clearance, Scrunch Butt Leggings for Women 2025 St Patricks Day Stretchy Tight Trousers Casual High Waisted Tummy Control Yoga Pants Red L",
+      "sources": [
+        "fitness_birthday_45_NY_jun",
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec",
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "15075717325",
+      "title": "Afdoent Womens Leggings Sweatpants Solid Color Yoga Bandage Ladies Shorts Waist High Color Pants Workout Yoga Pants",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "16973262707",
+      "title": "Jinhomg Men's Fleece Cargo Sweatpants Joggers Casual Loose Fit Big And Tall Drawstring Trousers Workout Athletic Running Pants Red,M",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "17192274277",
+      "title": "BLTIBY Women Workout Shirts Top Seamless Round Neck Long Sleeve Yoga Tops with Thumb Holes for Sports Running Breathable Athletic Slim Fit Black M",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "19114874744",
+      "title": "Wxirdiow School Pants for Girls Girl's Leggings Cross High Waisted Flare Pants Yoga Bootcut Pants Solid Color Full Length Bell Bottoms Black Size,6-7 Years",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "20556822994",
+      "title": "Guluxicc Womens Basic T Shirts Stretchy Soft Slim Fit Short Sleeve Y2k Cute Summer Crop Workout Tops",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "20645957683",
+      "title": "ctdiral Womens Workout Yoga Pants with Pockets Elastic High Waist Flared Pants Lightweight Running Sweatpants White L",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "2563788944",
+      "title": "wendunide yoga pants women Women's Patchwork Yoga Quick-drying Sports Pants Outdoor Casual Wide-leg Pants Red",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "2710560550",
+      "title": "Baywell Zip Front Sports Bra Molded Cup High Impact Adjustable Straps Wireless Running Workout Bra Post Surgery Surgical Gray US XS-4XL",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "301792122",
+      "title": "Spdoo Women Summer Sports Shorts Gym Workout Waistband Skinny Shorts Pants，Casual Running Workout Yoga Shorts Sports Fitness Short Pants",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "3956148305",
+      "title": "Lotus Flower Yoga Spiritual Dreamy Teal Colorful T Shirt T-Shirt",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "410236434",
+      "title": "HGYCPP Women Seamless Sports Bra Gradient H-Back Yoga Bralette Fitness Vest Underwear",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "5124058399",
+      "title": "Women's Pants Casual Solid Color Tether Loose Yoga Wide Leg Harem Trousers Pants",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "5323020828",
+      "title": "Valentine's Day Blouse Shirts for Women Trendy Spring Savings 2024 SMihono Daily Casual Loose Tops Trendy 2024 Workout Funny Love Printed Tees Cap Short Sleeve Blouse Tops Gifts Basic Beige 6",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "5414410595",
+      "title": "Deadlifts For Donuts - Gym T-Shirt Graphic Fitness T-Shirt Exercise T-Shirt",
+      "sources": [
+        "fitness_birthday_45_NY_jun"
+      ]
+    },
+    {
+      "product_id": "593864870",
+      "title": "CafePress - Dialysis Tech With Blood Drops MISTER SIRLOIN Mugs - Unique Coffee Mug, Coffee Cup CafePress",
+      "sources": [
+        "coffee_holiday_30_IL_dec"
+      ]
+    },
+    {
+      "product_id": "930323899",
+      "title": "CafePress - How To Tell Time At A Dance Comp - Unique Coffee Mug, Coffee Cup CafePress",
+      "sources": [
+        "coffee_holiday_30_IL_dec"
+      ]
+    },
+    {
+      "product_id": "174654761",
+      "title": "Christmas Clearance YAWOTS Wome Strapless Non-Slip Adjustment Rimless Dress Bra",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec",
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "17986316607",
+      "title": "HaHaHappy Scrubs Jacket for Women Christmas Plus Size Long Sleeve Dressy Snowman Print Scrub Tops Ugly Snap Front Cute Scrubs Casual Nurse Workwear Nursing Medical Uniform with Pocket Purple 5XL",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec",
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "18421907780",
+      "title": "Christmas Scrub Tops Women Short Sleeve V Neck Nurse Shirt with Two Pockets Modern Fit Lightweight Fabric Working Uniforme Black 3XL",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec",
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "222270845",
+      "title": "Awkward Styles Ugly Xmas T-Shirt for Girls Boys Rabbit Christmas Tree Toddler Shirt",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec",
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "305762719",
+      "title": "KZKR Women's Christmas Cardigan Snowflake Long Sleeve Open Front Knit Sweater Overwear Coat Plus Size Sweatshirt（S-3XL）",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec",
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "323085820",
+      "title": "CreativeArrowy Christmas Chair Covers Decor, Santa Claus Elf Waist/Dress Chair Cover 1pcs Kitchen Dining Chair Slipcovers Sets for Christmas Holiday Festive Decorations",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec",
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "462274019",
+      "title": "I'm Digging Christmas Construction Truck Funny DT Crewneck Sweatshirt",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec"
+      ]
+    },
+    {
+      "product_id": "501804419",
+      "title": "Inktastic Toucan Tropical Christmas with Pink Flowers Toddler Short Sleeve T-Shirt Unisex Blue and Heather 4T",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec",
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "510045060",
+      "title": "Awkward Styles I've Been Training for this All Year T-Shirt Christmas Shirts for Women Thanksgiving Shirts Thanksgiving Turkey Women's Holiday Top Funny Thanksgiving Dinner Shirt Tacky Party Xmas",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec",
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "531979434",
+      "title": "Christmas print long-sleeved T-shirt women spot white XXL",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec",
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "5714960170",
+      "title": "WEAIXIMIUNG Tropical Vacation Dresses for Women Christmas for Women Casual Dress Wedding Guest Dress Plus Size Cocktail Holiday Outfits Female",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec"
+      ]
+    },
+    {
+      "product_id": "584364856",
+      "title": "Mnycxen long sleeve shirts for women Women Casual Christmas Printing Stripe Raglan Long Sleeve Shirts Blouse Tops",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec",
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "701213825",
+      "title": "Mens Christmas Snowman Scarf Tank Top",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec"
+      ]
+    },
+    {
+      "product_id": "782247511",
+      "title": "Family Matching Nightwear Set Christmas Letter Print O-Neck Long Sleeve Blouse+ Plaid Pants",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec"
+      ]
+    },
+    {
+      "product_id": "259829772",
+      "title": "Kozart Merry Christmas Sign Hanging Front Door Wooden Cartoon Letter Plaque Red Fruit Plaid Printing Party Home Wall Decor",
+      "sources": [
+        "coffee_holiday_30_IL_dec",
+        "gaming_holiday_100_TX_dec"
+      ]
+    },
+    {
+      "product_id": "225164586",
+      "title": "Follure Home Christmas Decoration Hat Hanging Leg No Face Doll Room Decoration Ornaments",
+      "sources": [
+        "coffee_holiday_30_IL_dec"
+      ]
+    },
+    {
+      "product_id": "694274124",
+      "title": "Okwish Doll Christmas Decoration Angel Girl Elves Red Festival Decorate Accessories Holiday Gift Indoor Home Toy",
+      "sources": [
+        "coffee_holiday_30_IL_dec"
+      ]
+    },
+    {
+      "product_id": "2194863977",
+      "title": "Gamepad Pattern Pattern Throw Blanket Soft Flannel Fleece Velvet Plush Personalized Throws Fuzzy Warm Cozy Soft Bedding Blankets Anti-Pilling Pets",
+      "sources": [
+        "gaming_holiday_100_TX_dec"
+      ]
+    },
+    {
+      "product_id": "168899512",
+      "title": "Junior's Star Wars Christmas AT-AT Reindeer  Cowl Neck Sweatshirt Black 3X Large",
+      "sources": [
+        "gaming_holiday_100_TX_dec",
+        "music_holiday_75_NY_dec"
+      ]
+    },
+    {
+      "product_id": "6241273726",
+      "title": "Christmas Stylish Leather Bookbag with Adjustable Straps | Large Capacity Lightweight Hiking Backpack for Men Women Teens, School Work Travel Camping Beach",
+      "sources": [
+        "gaming_holiday_100_TX_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "14046104188",
+      "title": "Kids Roller Skates Light up Shoes with Wheels Shoes LED USB Charging Roller Sneakers for Girls Boys Birthday Christmas Gift ﻿",
+      "sources": [
+        "gaming_holiday_100_TX_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "19213813277",
+      "title": "STARLIGHT- Ihome - Rick And Morty Wired Headphones - Green/Black",
+      "sources": [
+        "music_holiday_75_NY_dec"
+      ]
+    },
+    {
+      "product_id": "299419474",
+      "title": "Bluetooth Headsets M50, Wireless Bluetooth Earpiece V5.2 Hands-Free Earphones with Built-in Mic for Driving/Business/Office, Compatible with iPhone Samsung Android PC Laptop",
+      "sources": [
+        "music_holiday_75_NY_dec"
+      ]
+    },
+    {
+      "product_id": "541604834",
+      "title": "MightySkins Skin for Beats Solo2 Headphones – Western Horses | Protective Viny wrap | Easy to Apply and Change Style | Made in the USA",
+      "sources": [
+        "music_holiday_75_NY_dec"
+      ]
+    },
+    {
+      "product_id": "6333755683",
+      "title": "InsCrazy in-Ear Bluetooth Wireless Earbuds New in Ear Sleep Bluetooth Earphones 5.2 Noise Reduction Wireless Bluetooth Earphones Headphones Earphones",
+      "sources": [
+        "music_holiday_75_NY_dec"
+      ]
+    },
+    {
+      "product_id": "794977087",
+      "title": "MAIF Three Layers Electronics Accessories Organizer Bag Travel Digital Accessories Bag For Portable Charger Cables Earphone Cord",
+      "sources": [
+        "music_holiday_75_NY_dec"
+      ]
+    },
+    {
+      "product_id": "34540065",
+      "title": "Roll The Dice - In Dust - Vinyl",
+      "sources": [
+        "music_holiday_75_NY_dec"
+      ]
+    },
+    {
+      "product_id": "543072464",
+      "title": "Jooan's Kitchen Pie Pizza Cookie Rolling Die Pastry Plastic Bakeware Embossing Dough Roller Craft Baking Tools",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "6017010042",
+      "title": "Aehas Mould Clearance Silicone For Baking Round Moldss Nonstick & Quick Release Baking Pans For Vegetable Pancakes Pizza Cheese Cake Mould",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "6470170732",
+      "title": "Inspirational Home Office Desk Decor Spring Sunflower Butterfly Every Day Is A New Beginning Wood Box Sign Shelf Cubicle Decor Housewarming Ideas Room Decorations 5x5inch",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "11689619961",
+      "title": "Zapatos de Tacón Alto para Mujer, Zapatos de Vestir con Punta Puntiaguda y Tacones de Aguja",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "14178807421",
+      "title": "NAZISHW Baseball Cap with Long Wig Hair Hat for Women Attached Adjustable Cap with Curly Long Wavy Synthetic Hair Extensions Hairstyle Wig Hats (E,One Size)",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "143893494",
+      "title": "Men's Sonic Youth Black Goo T-shirt Medium Black",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "1640254413",
+      "title": "HIking jacket for men,Softshell Sailing Jackets men women Waterproof Windproof coat Winter Trekking Jacket for Outdoor Mountain&Hiking",
+      "sources": [
+        "cooking_housewarming_50_CA_dec",
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "17715460955",
+      "title": "FAIOROI Big Girls' 11T Green Vintage Farmgirl Costume - All-in-One Dress with Apron & Bonnet, Great for Halloween/School History Day/Role Play",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "244404627",
+      "title": "JH Design Group Men's Chevy Camaro Distressed Stars  Bars Crew Neck T-Shirt",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "20563024068",
+      "title": "SPROUTOP Color Block Sweatshirts for Women Raglan Long Sleeve Shirts Casual Crewneck Printed Pullover Tunic Tops",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "764893990",
+      "title": "OshKosh B'gosh Little Boys' Logo Fleece Hoodie, Black, 4-Kids",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "15325312826",
+      "title": "The Atonement: Jesus, The Cross, and Why, (Paperback)",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "156429321",
+      "title": "Allstar Green Doormat Accent Rug Woven High Quality Doormat Accent Rug. Traditional. Persian. Flower. Western. Design Area Rug (2' x 2' 11\")",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "487991077",
+      "title": "P Im Not A Regular Uncle Im A Cool Uncle Men's T-shirt, Green, M",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "18892510765",
+      "title": "Athletic Works Men's and Men's Big & Tall Tri-Blend Tank Top, Sizes XS-4XLT",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "5518072249",
+      "title": "Youclos Men's Short Sleeve Dress Shirts Casual Button Down Shirt Regular Fit",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "1614993852",
+      "title": "Wood MDF Letters, Unfinished 3'' Tall Monotype Monogram R, DIY",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "828538521",
+      "title": "Printed Waterproof Polyester Fabric Curtain Toilet Cover For Home Bathroom,style 4",
+      "sources": [
+        "cooking_housewarming_50_CA_dec"
+      ]
+    },
+    {
+      "product_id": "856318879",
+      "title": "3 Size 4 Way Pet Cat Flap Door Cat Puppy Dog Supplies Lock Lockable Safe Flap Door Gate for Dog Cats Kitten",
+      "sources": [
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "1598799712",
+      "title": "Bonka Bird Toys 3656 Sticky Chain Small Medium Chew Bell Bird Toy",
+      "sources": [
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "2283345984",
+      "title": "ABPHQTO Colorful Mandala Golden Flowe Pet Dog Cat Bed Pee Pads Mat Cushion Potty Dogsblankets Crate Bed Kennel 36x48 inch",
+      "sources": [
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "284958900",
+      "title": "Pet Warm Jacket Small Dog Vest Harness Puppy Winter 2 in 1 Outfit Cold Weather Coat",
+      "sources": [
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "3422470255",
+      "title": "vnanda Camisa Transpirable para Mascotas Camiseta para Mascotas de Color Contrastante para Cumpleaños Diseño de Dos Piernas Fácil de Poner/apagar Material Suave y Transpirable Perfecto para Perros Gatos",
+      "sources": [
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "5220988058",
+      "title": "Aihimol Furry Cats Collar-Xmas Cats Collars With Plush Ball & Bells,Ultra Elastic Band,Cute Necklace Bell Pendant，Xmas Cat Pet Accessories",
+      "sources": [
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "606538471",
+      "title": "LED Dogs Collar USB Rechargeable Light up Dog Collar Silicone Pet Safety Collar for Small Medium Large Dogs at Night",
+      "sources": [
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "749897543",
+      "title": "XWQ Attractive Cats Teaser Fine Workmanship Plastic Funny Angle Wing Kitten Wand for Home",
+      "sources": [
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "900994077",
+      "title": "Rock Music Pet Mat for Food and Water, Concert Pattern Guitars and Records with Giant Speakers Ornamental Arrangement, Non-Slip Rubber Mat for Dogs and Cats, 18\" X 12\", by Ambesonne",
+      "sources": [
+        "pets_holiday_25_MT_dec"
+      ]
+    },
+    {
+      "product_id": "274076365",
+      "title": "Dettelin Pet Plush Nest Pet Sleeping Bag 1680d Pet Folding Nest Small Medium And Large Cats And Dogs Pet Bed",
+      "sources": [
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "17707274698",
+      "title": "ibuvkizy Mens Cargo Pants with Multi Pockets Drawstring Casual Athletic Solid Color Elastic Waist Hiking Joggers Full Length Pants,Sizes S-3XL",
+      "sources": [
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "16984353570",
+      "title": "Rwvbm Insulated Lunch Bag for Work & School-Leakproof Cooler Tote with Shoulder Strap 11.8x10.8x5.1 Inches Reusable for Picnic,Beach,Hiking Fits 3-5 Meals Green or Gray Polyester Fabric",
+      "sources": [
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "15764050096",
+      "title": "Rapunzel Tangled Backpacks Lightweight Bookbags Casual Daypack For Travel Hiking Work",
+      "sources": [
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "956517830",
+      "title": "Lixada Fishing Tackle Backpack Bag with 4 Fishing Tackle Boxes Water-resistant Fly Fishing Pack Outdoor Sports Camping Hiking Backpack",
+      "sources": [
+        "hiking_birthday_150_MT_dec"
+      ]
+    },
+    {
+      "product_id": "110760419",
+      "title": null,
+      "sources": [
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "11934910718",
+      "title": null,
+      "sources": [
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "18624804934",
+      "title": null,
+      "sources": [
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "445135586",
+      "title": null,
+      "sources": [
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "5168146860",
+      "title": null,
+      "sources": [
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "102751354",
+      "title": null,
+      "sources": [
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "103817713",
+      "title": null,
+      "sources": [
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "1049518582",
+      "title": null,
+      "sources": [
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "107185945",
+      "title": null,
+      "sources": [
+        "evaluate_walmart.py"
+      ]
+    },
+    {
+      "product_id": "1085691149",
+      "title": null,
+      "sources": [
+        "evaluate_walmart.py"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+item,zip,error,logged_at
+810281308,94720,"HTTP 502: {""error"":""walmart-product plugin failure."",""message"":""exhausted 6 attempt(s) without a usable response""}",2026-12-08T00:48:42+00:00
+6300319037,94720,"HTTP 502: {""error"":""walmart-product plugin failure."",""message"":""exhausted 6 attempt(s) without a usable response""}",2026-12-08T00:49:18+00:00
+17165310799,94720,"HTTP 502: {""error"":""walmart-product plugin failure."",""message"":""exhausted 6 attempt(s) without a usable response""}",2026-12-08T00:49:55+00:00
+874741590,94720,"HTTP 502: {""error"":""walmart-product plugin failure."",""message"":""exhausted 6 attempt(s) without a usable response""}",2026-12-08T00:50:40+00:00

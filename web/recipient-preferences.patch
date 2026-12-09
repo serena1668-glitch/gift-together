@@ -1,0 +1,27 @@
+--- a/app.js
++++ b/app.js
+@@ -153,6 +153,7 @@
+     const form = e.currentTarget, submit = form.querySelector('button:not([type])');
+     submit.disabled = true;
+     const values=new FormData(form);
++    values.delete('clue_interests');
+     const data = {...Object.fromEntries(values),listed:values.has('listed'),clues:editing.clues};
+     try {
+       if (current) {
+@@ -254,11 +255,14 @@
+       '</p></div><button type="button" class="minor" data-remove="' + i + '">Remove</button></article>';
+   }).join('') || '<p class="detail">No exact gifts selected yet.</p>';
+   target.innerHTML = editing.clues.map((clue,i)=>({clue,i})).filter(x=>!x.clue.product_id).map(({clue,i})=>'<div class="clue-editor form" data-index="' + i + '">' +
+-    label('Gift clue','hint',clue.hint,120) + label('Clue interests (optional)','interests',clue.interests,100) +
++    label('Gift clue','hint',clue.hint,120) + label('Clue interests (optional)','clue_interests',clue.interests,100) +
+     '<button type="button" class="minor" data-remove="' + i + '">Remove clue</button></div>').join('');
+   target.oninput = e=>{
+     const wrapper=e.target.closest('[data-index]');
+-    if (wrapper && e.target.name) editing.clues[Number(wrapper.dataset.index)][e.target.name]=e.target.value;
++    if (wrapper && e.target.name) {
++      const key = e.target.name === 'clue_interests' ? 'interests' : e.target.name;
++      editing.clues[Number(wrapper.dataset.index)][key]=e.target.value;
++    }
+   };
+   const remove=e=>{
+     const btn=e.target.closest('[data-remove]');

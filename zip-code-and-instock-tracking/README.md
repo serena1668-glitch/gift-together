@@ -39,13 +39,20 @@ Each entry looks like this:
 
 ## Current data
 
-The current data comes from a trial run on Dec 8. It covers 8 items: 2 in stock at all three ZIPs (Starbucks Holiday Blend, Frankford coffee gift set), 2 out of stock and 4 delisted. The full run is still to come, and the trial data expires on Dec 9.
+The current data comes from the full run on the evening of Dec 9 (Pacific time). **It's valid until about 10 PM Pacific on Dec 10**, and after that the site ignores it. The same file is also copied to `data/fulfillment_by_zip.json`, which is the one the site reads.
 
-What the trial showed:
-- The same coffee costs $17.13 in Berkeley and $14.97 in New York and Helena.
-- Shipping takes 2 days to New York and arrives the next day in Berkeley and Helena.
-- The gift set is pickup-only in New York.
-- 4 of the first 6 catalog items checked are no longer on Walmart. Half the catalog (833 items) dates from December 2021, and many of the rest are third-party marketplace listings that come and go.
+- 22 items are in stock at Berkeley (94720). 21 of them are also in stock at New York (10001) and Helena (59601); each of those ZIPs is missing a different one.
+- 39 catalog items are delisted on Walmart and 7 were out of stock at the probe ZIP.
+- The run used 73 calls. About 5 calls of credit are left this month.
+
+Good examples to show:
+- The Ozark Trail headlamp is out of stock in New York but in stock in Berkeley and Helena.
+- The Mainstays stoneware mug is out of stock in Helena only.
+- Starbucks Holiday Blend costs $17.13 in Berkeley and $14.97 in New York and Helena.
+- New York gets same-day delivery on most of the coffee items.
+- The Ozark Trail backpack and the Frankford coffee gift set are pickup-only in New York.
+
+Use ZIP 94720, 10001 or 59601 in the demo. Other ZIPs have no live data.
 
 ## Refreshing the data
 
